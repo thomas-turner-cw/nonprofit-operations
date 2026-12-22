@@ -8,6 +8,65 @@ repository holds working tools for the people behind the numbers. The code runs 
 own machine, donor data does not leave it, and each flagship skill is measured against a
 test file with known answers.
 
+## Why this repository exists
+
+Each nonprofit collects data each day. A gift, a donor record, a program result: each one
+is a fact about the mission. Many teams do not have the time or the staff to use these
+facts well. A small team does the work of a large one. People make reports by hand.
+Leaders make decisions without evidence, because the evidence is too slow to get.
+
+AI tools change this. A person who can ask a clear question can now do analysis that once
+needed a specialist. But a tool without a method gives fast answers that can be wrong. A
+skill is a method that is written down. It tells Claude how to do a task correctly, with
+the definitions, the checks and the limits included. This repository holds such skills.
+
+Donor trust is the second reason. Donors give us their names, their addresses and their
+gift history. We must protect that data. For this reason, the code here runs on your own
+computer, and several skills exist only to keep donor data private.
+
+## Why nonprofits share their skills
+
+All nonprofits have the same aim: to make the world a better place. Our missions are
+different, but we do not compete on data methods. When one organization keeps more of its
+donors, no other organization loses. A retention calculation is the same at a food bank,
+a school and an animal shelter.
+
+We also have the same problems. A method that helps one team can help many teams. When I
+share a solution, another team can start from it and use its time on its mission. When
+that team makes the solution better, my team learns too.
+
+Some organizations have analysts and engineers. Many do not. Shared skills let each of us
+help the others, as fellow collaborators in the same work. For this reason, this
+repository is public and free. Take what helps you. Change it. Then share what you learn.
+
+## Learn the skill. Do not only install it.
+
+I lead a Data Academy for the staff at my organization. It is a monthly class for people
+in all departments, and it does not require a technical background. The goal is not to
+make each person a data scientist. The goal is confidence: each person can use data in
+the work that they already do.
+
+The Data Academy taught me three things. This repository follows them.
+
+1. **Start where people are.** If you can make a spreadsheet, you can use these skills.
+   No skill requires you to write code.
+2. **Learn by doing real work.** People learn most when they use real data on a task that
+   they must complete. Each skill does a real task. You can try each one on a practice
+   file before you use your own data.
+3. **Learn together.** People in different roles ask different questions, and all of them
+   learn from the answers. Bring a colleague. Compare your results.
+
+Do not use a skill that you do not understand. Each skill tells you what it does, how it
+calculates a result, and where it can be wrong. Read that part. Ask Claude to explain a
+step that is not clear. Check one result by hand. When you know why a number is correct,
+you can explain it to your leadership and to your board.
+
+A tool gives you an answer. A skill that you understand gives you judgment. Judgment
+stays with you when the tool changes.
+
+If a skill is wrong or not clear, tell me. If you make a skill better, send the change.
+All of us learn that way.
+
 ## Flagship skills
 
 | Skill | Plugin | What it does | Measured |
