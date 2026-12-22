@@ -1,0 +1,35 @@
+# macOS and editors
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Local plugin test installs
+.claude/plugins/
+
+# Node
+node_modules/
+package-lock.json
+
+# Generated documents. A prospect profile is personal data and never belongs here.
+*.docx
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Data never belongs in this repo. Fixtures are built inside tests, and
+# scripts/make_synthetic_donors.py writes its demo file to an ignored folder.
+synthetic/
+demo/
+*.csv
+*.xlsx
+*.xls
+*.parquet
+.env
+
+# local-scrub ledgers hold real values. They live in ~/.claude/local-scrub by
+# default; this catches one written into the repo by mistake.
+*ledger*.json

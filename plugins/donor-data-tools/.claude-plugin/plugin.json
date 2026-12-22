@@ -1,0 +1,19 @@
+{
+  "name": "donor-data-tools",
+  "displayName": "Donor Data Tools",
+  "description": "File-level data utilities for fundraising teams: match a messy contact list against a CRM export, diff two CSV exports, and build UTM-tagged QR codes.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Thomas T. Turner II and charity: water"
+  },
+  "license": "MIT",
+  "keywords": [
+    "nonprofit",
+    "csv",
+    "diff",
+    "contacts",
+    "matching",
+    "utm",
+    "qr"
+  ]
+}

@@ -1,0 +1,117 @@
+# nonprofit-operations
+
+Claude Code plugins for the people who run a nonprofit's data: revenue operations,
+development operations and analytics teams.
+
+Most public Claude resources for nonprofits are written guidance for fundraisers. This
+repository holds working tools for the people behind the numbers. The code runs on your
+own machine, donor data does not leave it, and each flagship skill is measured against a
+test file with known answers.
+
+## Flagship skills
+
+| Skill | Plugin | What it does | Measured |
+|---|---|---|---|
+| [`donor-file-health`](plugins/donor-analytics/skills/donor-file-health/SKILL.md) | `donor-analytics` | Turns a gift table into donor retention, lifecycle categories, cohort retention, first-to-second gift conversion, quick ratio, a revenue bridge and concentration. Handles fiscal years and a year in progress, and says what the data cannot support. | Agrees donor by donor with a second implementation of the rules on a 16-year file |
+| [`local-scrub`](plugins/donor-data-privacy/skills/local-scrub/SKILL.md) | `donor-data-privacy` | Replaces donor names, emails, phones, addresses and ids with stable invented values. Joins, dedupes and counts still work, names stay consistent across columns and files, and the change can be reversed. Includes a `--verify` step that proves no real value survived. | No real value left in 5,900 contacts; restores exactly |
+| [`contact-matcher`](plugins/donor-data-tools/skills/contact-matcher/SKILL.md) | `donor-data-tools` | Finds which people in a messy outreach list are already in your CRM: by email, by name with nicknames, accents, "Last, First" and titles handled, and by near-miss spelling. Ambiguous matches are reported, never guessed. | 107 of 108 matches right; no known person missed |
+
+The numbers, how they were produced and why to read them with care are in
+[VALIDATION.md](VALIDATION.md).
+
+## Also included
+
+| Plugin | Skill or command | What it does |
+|---|---|---|
+| `donor-data-privacy` | `csv-redactor` | Masks, hashes or drops PII columns for a one-way copy that cannot be restored. |
+| | `/recording-on`, `/recording-off`, `/recording-status` | Anonymizes on-screen output during a screen share or recording, then restores it. |
+| `prospect-research` | [`prospect-research`](plugins/prospect-research/skills/prospect-research/SKILL.md) | Researches one prospective donor from public sources and writes a Word profile in which every statement carries its source. A checker blocks unsourced claims, unattributed money figures and personal details that do not belong. |
+| `donor-data-tools` | `csv-diff` | Compares two exports of one report: rows added, dropped and changed. |
+| | `utm-qr-builder` | Builds UTM-tagged links and QR codes from an approved vocabulary, offline. |
+| `starter` | example skill and command | A template to copy when you build your own plugin. |
+
+## Install
+
+In a Claude Code session:
+
+```
+/plugin marketplace add thomas-turner-cw/nonprofit-operations
+/plugin install donor-analytics@nonprofit-operations
+/plugin install donor-data-privacy@nonprofit-operations
+/plugin install donor-data-tools@nonprofit-operations
+/plugin install prospect-research@nonprofit-operations
+```
+
+Then ask in plain language: "How healthy is the donor file in gifts.csv? Our fiscal year
+starts in July." or "Make a copy of contacts.csv that I can share with a vendor."
+
+To get new versions later:
+
+```
+/plugin marketplace update nonprofit-operations
+```
+
+## Try it without your own data
+
+Every script also runs on its own. This builds an invented donor file and reports on it:
+
+```bash
+python3 scripts/make_synthetic_donors.py --out demo
+python3 plugins/donor-analytics/skills/donor-file-health/file_health.py demo/gifts.csv
+python3 plugins/donor-data-privacy/skills/local-scrub/scrub.py demo/contacts.csv --plan
+```
+
+The generator writes contacts, gifts and an outreach list, with the messiness real files
+have: duplicate records, nicknames, misspellings, accented and hyphenated names, ZIP codes
+that lost a leading zero, refunds, and names inside tribute messages. Everything in it is
+invented.
+
+## Requirements
+
+- Python 3.10 or later. The skills use the standard library only, with one exception:
+  `contact-matcher` needs `openpyxl`.
+- The optional `--llm` layer of `local-scrub` needs a local [Ollama](https://ollama.com)
+  install. Nothing else does.
+- `utm-qr-builder` needs only a browser.
+- `prospect-research` needs Node.js and the `docx` package to write the Word document, and
+  web search for the research.
+
+## Privacy
+
+- Every tool runs locally. None of them sends data to a service.
+- These tools reduce exposure. They are not a compliance control, and they do not replace
+  your organization's data policy. Each skill's documentation lists its limits.
+- A scrubbed file is pseudonymous, not anonymous. Read the limits in the `local-scrub`
+  documentation before sharing one outside your organization.
+- This repository contains no real donor data. Tests build their own invented fixtures, and
+  CI blocks data files and real-looking contact details.
+
+## How the skills are checked
+
+```bash
+pip install -r requirements-dev.txt
+python3 scripts/run_tests.py          # every skill's unit tests
+python3 scripts/validate.py --check   # score the flagship skills, rewrite VALIDATION.md
+python3 scripts/leak_check.py         # no data files, real-looking emails, phones or ids
+```
+
+## What is planned
+
+| Area | Contents |
+|---|---|
+| Analytics governance | A metric registry template, an analysis protocol, hash-pinned data snapshots and regression questions for metric definitions |
+| Donor analytics | Segment breakdowns for file health (channel, giving level, recurring), duplicate-donor detection, and upgrade and downgrade analysis |
+| CRM | Salesforce skills for nonprofits and worked analysis examples |
+
+## Authors
+
+Created by Thomas T. Turner II and charity: water.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). To report personal data or a secret found in this
+repository, see [SECURITY.md](SECURITY.md).
+
+## Licence
+
+MIT. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

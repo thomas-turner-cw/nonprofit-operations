@@ -1,0 +1,19 @@
+{
+  "name": "donor-data-privacy",
+  "displayName": "Donor Data Privacy",
+  "description": "Donor and prospect PII guardrails: local-scrub pseudonymizes data files reversibly and verifies the result, csv-redactor makes a one-way copy, and the recording commands anonymize on-screen output during screen shares.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Thomas T. Turner II and charity: water"
+  },
+  "license": "MIT",
+  "keywords": [
+    "nonprofit",
+    "privacy",
+    "pii",
+    "donor",
+    "pseudonymize",
+    "redact",
+    "recording"
+  ]
+}

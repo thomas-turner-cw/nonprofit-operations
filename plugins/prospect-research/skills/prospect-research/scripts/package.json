@@ -1,0 +1,11 @@
+{
+  "name": "prospect-research-profile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Word document generator for the prospect-research skill",
+  "license": "MIT",
+  "dependencies": {
+    "docx": "9.7.1"
+  },
+  "author": "Thomas T. Turner II and charity: water"
+}

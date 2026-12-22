@@ -1,0 +1,57 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  plugins:
+    name: plugin structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install -g @anthropic-ai/claude-code
+      - run: claude plugin validate .
+
+  tests:
+    name: tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements-dev.txt
+      - run: npm install --prefix plugins/prospect-research/skills/prospect-research/scripts
+      - run: python3 scripts/run_tests.py
+      - run: python3 -m pytest -q scripts/tests
+      # Scores the flagship skills on generated data and fails below the floors.
+      - run: python3 scripts/validate.py --check --out /tmp/VALIDATION.md
+
+  leak-check:
+    name: leak check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # LEAK_TERMS is an optional repository variable: a comma-separated list of names
+      # that must never appear in this repo.
+      - run: python3 scripts/leak_check.py
+        env:
+          LEAK_TERMS: ${{ vars.LEAK_TERMS }}

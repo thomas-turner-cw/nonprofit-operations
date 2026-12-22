@@ -1,0 +1,39 @@
+{
+  "name": "nonprofit-operations",
+  "description": "Claude Code plugins for nonprofit revenue operations and analytics teams: donor file health metrics, reversible donor data pseudonymization, contact matching and file utilities. Local-first, tested, and measured against synthetic data with known answers.",
+  "owner": {
+    "name": "Thomas T. Turner II and charity: water"
+  },
+  "plugins": [
+    {
+      "name": "donor-analytics",
+      "source": "./plugins/donor-analytics",
+      "description": "Donor file health from a gift table: lifecycle categories, retention, cohorts, first-to-second gift, quick ratio, revenue bridge and concentration, with stated definitions and tests.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "donor-data-privacy",
+      "source": "./plugins/donor-data-privacy",
+      "description": "Donor and prospect PII guardrails: local-scrub pseudonymizes data files reversibly and verifies the result, csv-redactor makes a one-way copy, and the recording commands anonymize on-screen output during screen shares.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "donor-data-tools",
+      "source": "./plugins/donor-data-tools",
+      "description": "File-level data utilities for fundraising teams: match a messy contact list against a CRM export, diff two CSV exports, and build UTM-tagged QR codes.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "prospect-research",
+      "source": "./plugins/prospect-research",
+      "description": "Research a prospective major donor from public sources and produce a sourced Word profile. Identity is confirmed first, every claim carries its source, and a checker blocks unsourced claims and personal details that do not belong in a profile.",
+      "version": "0.1.0"
+    },
+    {
+      "name": "starter",
+      "source": "./plugins/starter",
+      "description": "Template plugin. Copy this folder to build your own skill or slash command.",
+      "version": "0.1.0"
+    }
+  ]
+}

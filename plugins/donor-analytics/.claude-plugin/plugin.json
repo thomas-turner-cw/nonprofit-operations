@@ -1,0 +1,19 @@
+{
+  "name": "donor-analytics",
+  "displayName": "Donor Analytics",
+  "description": "Donor file health from a gift table: lifecycle categories, retention, cohorts, first-to-second gift, quick ratio, revenue bridge and concentration, with stated definitions and tests.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Thomas T. Turner II and charity: water"
+  },
+  "license": "MIT",
+  "keywords": [
+    "nonprofit",
+    "fundraising",
+    "retention",
+    "donor",
+    "lifecycle",
+    "cohort",
+    "analytics"
+  ]
+}

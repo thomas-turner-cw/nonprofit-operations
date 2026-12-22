@@ -1,0 +1,14 @@
+{
+  "name": "starter",
+  "displayName": "Starter",
+  "description": "Template plugin. Copy this folder to build your own skill or slash command.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Thomas T. Turner II and charity: water"
+  },
+  "license": "MIT",
+  "keywords": [
+    "template",
+    "starter"
+  ]
+}
