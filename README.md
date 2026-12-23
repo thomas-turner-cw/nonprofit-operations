@@ -4,9 +4,9 @@ Claude Code plugins for the people who run a nonprofit's data: revenue operation
 development operations and analytics teams.
 
 Most public Claude resources for nonprofits are written guidance for fundraisers. This
-repository holds working tools for the people behind the numbers. The code runs on your
-own machine, donor data does not leave it, and each flagship skill is measured against a
-test file with known answers.
+repository holds working tools for the people behind the numbers. The calculations run on
+your own machine, a privacy skill removes donor names before a file is shared, and each
+flagship skill is measured against a test file with known answers.
 
 ## Why this repository exists
 
@@ -140,7 +140,16 @@ invented.
 
 ## Privacy
 
-- Every tool runs locally. None of them sends data to a service.
+- Each skill's program runs on your computer. The program does not send your file to a
+  service. `prospect-research` is the exception: it searches the web for public
+  information about the person that you name.
+- Claude reads what a program prints, and each file that Claude opens. That text goes to
+  Anthropic's service, the same as a message that you type. A summary report has totals
+  and percentages. A contact file has names. Scrub a file with `local-scrub` first, and
+  ask Claude to work on the scrubbed copy.
+- Read your organization's policy on AI tools and donor data before you use real data.
+  The [getting-started guide](docs/getting-started.md#before-you-use-real-donor-data)
+  lists the steps.
 - These tools reduce exposure. They are not a compliance control, and they do not replace
   your organization's data policy. Each skill's documentation lists its limits.
 - A scrubbed file is pseudonymous, not anonymous. Read the limits in the `local-scrub`
