@@ -7,6 +7,7 @@ The mark shows four teams around one shared piece.
 | `icon-light`, `icon-dark` | Avatar and social preview. The mark on a rounded background. |
 | `mark-light`, `mark-dark` | The mark with no background. |
 | `wordmark-stacked-light`, `wordmark-stacked-dark` | Name on two lines, with the subtitle. |
+| `social-preview.png` | 1280 x 640 image for the repository's social preview and the website's link preview. |
 | `wordmark-oneline-light`, `wordmark-oneline-dark` | Name on one line, no subtitle. |
 
 Use the `light` files on a light background and the `dark` files on a dark background.

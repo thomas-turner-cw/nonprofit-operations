@@ -1,6 +1,7 @@
 # Contributing
 
-Contributions are welcome from anyone who works with nonprofit data.
+Contributions are welcome from anyone who works with nonprofit data. Everyone who takes
+part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## What belongs here
 
