@@ -18,6 +18,7 @@ import argparse
 import csv
 import importlib.util
 import io
+import json
 import re
 import subprocess
 import sys
@@ -31,6 +32,10 @@ SCRUB = ROOT / "plugins/donor-data-privacy/skills/local-scrub/scrub.py"
 HEALTH = ROOT / "plugins/donor-analytics/skills/donor-file-health/file_health.py"
 MATCH = ROOT / "plugins/donor-data-tools/skills/contact-matcher/match_contacts.py"
 SEED, DONORS = 7, 5000
+# The scrub tool draws a random key for each new ledger, so its fakes differ from
+# run to run. Validation starts every ledger from this fixed key instead, so that
+# the same commit always writes the same VALIDATION.md. Test value, not a secret.
+SCRUB_KEY = "76616c69646174696f6e2d6f6e6c792d6b65792d6e6f742d612d736563726574"
 
 
 def load(path: Path, name: str):
@@ -78,8 +83,21 @@ class Report:
 
 
 # --- local-scrub ---------------------------------------------------------------
+def new_ledger(path: Path) -> Path:
+    """An empty ledger holding the fixed validation key, for the scrub tool to fill."""
+    version = load(SCRUB, "local_scrub").LEDGER_VERSION
+    path.write_text(json.dumps({"version": version, "key": SCRUB_KEY}), encoding="utf-8")
+    return path
+
+
+def name_link(row) -> bool:
+    """Whether the account name contains the contact's whole last name, as whole words."""
+    last = row["Last Name"].strip()
+    return bool(last) and re.search(r"(?<!\w)" + re.escape(last) + r"(?!\w)", row["Account Name"]) is not None
+
+
 def validate_scrub(d: Path, rep: Report):
-    ledger = d / "ledger.json"
+    ledger = new_ledger(d / "ledger.json")
     r = run(SCRUB, d / "contacts.csv", "-o", d / "contacts_scrubbed.csv", "--ledger", ledger)
     assert r.returncode == 0, r.stderr
     orig, scr = rows(d / "contacts.csv"), rows(d / "contacts_scrubbed.csv")
@@ -94,7 +112,11 @@ def validate_scrub(d: Path, rep: Report):
             back[s[c]].add(o[c])
         collisions += sum(len(v) > 1 for v in fwd.values()) + sum(len(v) > 1 for v in back.values())
     fallbacks = len(re.findall(r"opaque tag", r.stdout))
-    link = lambda rs: sum(1 for x in rs if x["Last Name"].split()[0] in x["Account Name"])  # noqa: E731
+    # Compared row by row, on the whole last name: a count alone would let a lost
+    # link and a chance one cancel out, and a first word such as "De" turns up
+    # inside unrelated invented names.
+    link = lambda rs: sum(map(name_link, rs))  # noqa: E731
+    link_changed = sum(name_link(o) != name_link(s) for o, s in zip(orig, scr))
     v = run(SCRUB, d / "contacts.csv", "--verify", d / "contacts_scrubbed.csv", "--ledger", ledger)
     run(SCRUB, d / "contacts_scrubbed.csv", "-o", d / "contacts_back.csv", "--ledger", ledger, "--restore")
     back = rows(d / "contacts_back.csv")
@@ -119,6 +141,7 @@ def validate_scrub(d: Path, rep: Report):
     rep.exact("scrub: fallbacks", fallbacks, 0)
     rep.exact("scrub: restore differences", restore_diff, 0)
     rep.exact("scrub: name links kept", link(scr), link(orig))
+    rep.exact("scrub: rows whose name link changed", link_changed, 0)
     rep.exact("scrub: verify exit code", v.returncode, 0)
 
     # free text
@@ -126,7 +149,7 @@ def validate_scrub(d: Path, rep: Report):
     gifts = rows(d / "gifts.csv")
     results = {}
     for label, flags in (("default", []), ("single", ["--text-single-names"])):
-        led = d / f"ledger_{label}.json"
+        led = new_ledger(d / f"ledger_{label}.json")
         run(SCRUB, d / "contacts.csv", "-o", d / "tmp.csv", "--ledger", led)
         out = d / f"gifts_{label}.csv"
         r = run(SCRUB, d / "gifts.csv", "-o", out, "--ledger", led, "--text-cols", "Tribute Message", *flags)
