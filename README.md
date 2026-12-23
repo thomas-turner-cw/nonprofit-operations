@@ -1,4 +1,4 @@
-# nonprofit-operations
+# nonprofit-operations-analytics
 
 Claude Code plugins for the people who run a nonprofit's data: revenue operations,
 development operations and analytics teams.
@@ -94,11 +94,11 @@ The numbers, how they were produced and why to read them with care are in
 In a Claude Code session:
 
 ```
-/plugin marketplace add thomas-turner-cw/nonprofit-operations
-/plugin install donor-analytics@nonprofit-operations
-/plugin install donor-data-privacy@nonprofit-operations
-/plugin install donor-data-tools@nonprofit-operations
-/plugin install prospect-research@nonprofit-operations
+/plugin marketplace add thomas-turner-cw/nonprofit-operations-analytics
+/plugin install donor-analytics@nonprofit-operations-analytics
+/plugin install donor-data-privacy@nonprofit-operations-analytics
+/plugin install donor-data-tools@nonprofit-operations-analytics
+/plugin install prospect-research@nonprofit-operations-analytics
 ```
 
 Then ask in plain language: "How healthy is the donor file in gifts.csv? Our fiscal year
@@ -107,7 +107,7 @@ starts in July." or "Make a copy of contacts.csv that I can share with a vendor.
 To get new versions later:
 
 ```
-/plugin marketplace update nonprofit-operations
+/plugin marketplace update nonprofit-operations-analytics
 ```
 
 ## Try it without your own data
