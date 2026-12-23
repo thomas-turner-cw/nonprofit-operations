@@ -12,10 +12,12 @@ It ships two things so you can see both component types wired up correctly:
 
 ## Install
 
-To see the template working before you copy it, paste this line in a Claude Code session:
+To see the template working before you copy it, paste these two lines in a Claude Code
+session, one line at a time:
 
 ```
-/plugin install starter --marketplace thomas-turner-cw/nonprofit-operations-analytics
+/plugin marketplace add thomas-turner-cw/nonprofit-operations-analytics
+/plugin install starter@nonprofit-operations-analytics
 ```
 
 ## Layout
