@@ -50,7 +50,8 @@ need to be the person it happened to.
 
 - **Personal data or a secret in the repository:** follow [SECURITY.md](SECURITY.md).
   Use the private **Report a vulnerability** button. Do not open a public issue.
-- **Behavior of a person:** write to the maintainers at **[CONTACT ADDRESS TO BE ADDED]**.
+- **Behavior of a person:** use the same private **Report a vulnerability** button on the
+  Security tab. Start the title with "Conduct report". Only the maintainers can read it.
   Say what happened, where and when. A link helps. We keep your name private unless you
   agree to share it.
 - **Abuse on GitHub itself:** you can also use the **Report content** option in the
