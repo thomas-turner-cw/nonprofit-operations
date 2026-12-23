@@ -10,6 +10,16 @@ It ships two things so you can see both component types wired up correctly:
 | Skill | `skills/example-skill/SKILL.md` | Auto-invoked by Claude, or `/starter:example-skill` |
 | Slash command | `commands/hello.md` | `/starter:hello` |
 
+## Install
+
+To see the template working before you copy it, paste these two lines in a Claude Code
+session, one line at a time:
+
+```
+/plugin marketplace add thomas-turner-cw/nonprofit-operations-analytics
+/plugin install starter@nonprofit-operations-analytics
+```
+
 ## Layout
 
 ```
