@@ -1,7 +1,9 @@
 # nonprofit-operations-analytics
 
-Claude Code plugins for the people who run a nonprofit's data: revenue operations,
-development operations and analytics teams.
+AI skills for the people who run a nonprofit's data: revenue operations, development
+operations and analytics teams. The skills are packaged as Claude Code plugins, and they
+are built and tested with Claude Code. They also work with other AI assistants that can
+read files and run programs. See [AGENTS.md](AGENTS.md).
 
 Most public Claude resources for nonprofits are written guidance for fundraisers. This
 repository holds working tools for the people behind the numbers. The calculations run on
