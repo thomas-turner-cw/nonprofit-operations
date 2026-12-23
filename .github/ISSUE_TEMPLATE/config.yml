@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A general question, or something to show
+    url: https://github.com/thomas-turner-cw/nonprofit-operations-analytics/discussions
+    about: Ask how a skill works, share what you built, or talk through an idea in Discussions. Never post real donor data there.
+  - name: Report personal data, a password or key, or a security problem (private)
+    url: https://github.com/thomas-turner-cw/nonprofit-operations-analytics/security/advisories/new
+    about: If you found real personal data, a secret, or a way for a tool to leak data, report it here. Only the maintainers see it. Say where the data is. Do not copy it.

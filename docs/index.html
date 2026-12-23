@@ -3,21 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nonprofit Operations: Claude skills for nonprofit data teams</title>
+<title>Nonprofit Operations + Analytics: Claude skills for nonprofit data teams</title>
 <meta name="description" content="Free, public Claude skills for the people who run a nonprofit's data. They run on your own computer, keep donor data private, and show their work.">
-<meta property="og:title" content="Nonprofit Operations: Claude skills for nonprofit data teams">
+<meta property="og:title" content="Nonprofit Operations + Analytics: Claude skills for nonprofit data teams">
 <meta property="og:description" content="Free skills for donor analytics, donor data privacy and prospect research. They run on your own computer and show their work.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://thomas-turner-cw.github.io/nonprofit-operations-analytics/">
+<meta property="og:image" content="https://thomas-turner-cw.github.io/nonprofit-operations-analytics/social-preview.png">
+<meta property="og:image:alt" content="nonprofit operations + analytics: shared skills for nonprofit operations and analytics teams">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="icon-light.svg">
 <style>
   :root {
-    --bg: #fbfaf7; --surface: #ffffff; --ink: #1c2530; --muted: #5a6675;
-    --line: #e3dfd6; --brand: #1f5f7a; --brand-ink: #ffffff; --accent: #b4571f;
-    --soft: #eef4f6; --code-bg: #14202b; --code-ink: #e8eef2;
+    --bg: #fbfaf7; --surface: #ffffff; --ink: #12303b; --muted: #5a6675;
+    --line: #e3dfd6; --brand: #0f766e; --brand-ink: #ffffff; --accent: #b4571f;
+    --soft: #eaf4f2; --code-bg: #14202b; --code-ink: #e8eef2;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #10171e; --surface: #18222c; --ink: #e9eef2; --muted: #a3b0bd;
-      --line: #2a3744; --brand: #7cc0dc; --brand-ink: #0d1820; --accent: #f0a371;
+      --line: #2a3744; --brand: #7fd1c4; --brand-ink: #0d1820; --accent: #f0a371;
       --soft: #1c2a35; --code-bg: #0a1016; --code-ink: #dbe5ec;
     }
   }
@@ -32,7 +37,8 @@
   a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
   header.top { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; gap: 16px; }
-  .mark { font-weight: 700; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+  .mark { display: block; line-height: 0; flex-shrink: 0; }
+  .mark img { display: block; height: 32px; width: auto; max-width: 100%; }
   .top nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 15px; }
   .top nav a { color: var(--muted); text-decoration: none; }
   .top nav a:hover { color: var(--ink); text-decoration: underline; }
@@ -84,13 +90,18 @@
 <div class="wrap">
 
 <header class="top">
-  <a class="mark" href="#top">nonprofit-operations</a>
+  <a class="mark" href="#top">
+    <picture>
+      <source srcset="wordmark-oneline-dark.svg" media="(prefers-color-scheme: dark)">
+      <img src="wordmark-oneline-light.svg" width="301" height="32" alt="nonprofit-operations-analytics">
+    </picture>
+  </a>
   <nav aria-label="Sections">
     <a href="#skills">Skills</a>
     <a href="#start">Get started</a>
     <a href="#privacy">Privacy</a>
     <a href="#learn">Learn</a>
-    <a href="https://github.com/thomas-turner-cw/nonprofit-operations">GitHub</a>
+    <a href="https://github.com/thomas-turner-cw/nonprofit-operations-analytics">GitHub</a>
   </nav>
 </header>
 
@@ -101,7 +112,7 @@
   <p class="lede">Working tools for revenue operations, development operations and analytics teams. They run on your own computer. Donor data does not leave it. Each skill shows its work and tells you where it can be wrong.</p>
   <div class="actions">
     <a class="btn primary" href="#start">Get started</a>
-    <a class="btn ghost" id="signup-hero" href="https://github.com/thomas-turner-cw/nonprofit-operations/releases">See the latest release</a>
+    <a class="btn ghost" id="signup-hero" href="https://github.com/thomas-turner-cw/nonprofit-operations-analytics/releases">See the latest release</a>
   </div>
   <ul class="facts">
     <li>No code to write</li>
@@ -134,7 +145,7 @@
       <p class="measured"><strong>Measured</strong>107 of 108 matches correct. No known person missed.</p>
     </article>
   </div>
-  <p class="note">Also included: prospect research with a source for every statement, a one-way CSV redactor, a CSV comparison tool, a link and QR code builder, and a template to build your own skill. <a href="https://github.com/thomas-turner-cw/nonprofit-operations/blob/main/VALIDATION.md">Read how the numbers were produced</a>, and why to read them with care: the test data is invented, and real files will score lower.</p>
+  <p class="note">Also included: prospect research with a source for every statement, a one-way CSV redactor, a CSV comparison tool, a link and QR code builder, and a template to build your own skill. <a href="https://github.com/thomas-turner-cw/nonprofit-operations-analytics/blob/main/VALIDATION.md">Read how the numbers were produced</a>, and why to read them with care: the test data is invented, and real files will score lower.</p>
 </section>
 
 <section id="start">
@@ -150,9 +161,9 @@
         <li>
           <h3>Add the skills</h3>
           <p>In a Claude Code session, paste these two lines.</p>
-          <pre>/plugin marketplace add thomas-turner-cw/nonprofit-operations
+          <pre>/plugin marketplace add thomas-turner-cw/nonprofit-operations-analytics
 
-/plugin install donor-analytics@nonprofit-operations</pre>
+/plugin install donor-analytics@nonprofit-operations-analytics</pre>
         </li>
         <li>
           <h3>Ask a question</h3>
@@ -167,9 +178,9 @@
       <ul class="plain">
         <li>Every person in the practice file is invented.</li>
         <li>The file comes with an answer key, so you can check each result.</li>
-        <li>It takes three commands. <a href="https://github.com/thomas-turner-cw/nonprofit-operations#try-it-without-your-own-data">See the commands</a>.</li>
+        <li>It takes three commands. <a href="https://github.com/thomas-turner-cw/nonprofit-operations-analytics#try-it-without-your-own-data">See the commands</a>.</li>
       </ul>
-      <p class="note">The other plugins install the same way: <code>donor-data-privacy</code>, <code>donor-data-tools</code> and <code>prospect-research</code>. <a href="https://github.com/thomas-turner-cw/nonprofit-operations#install">Full install instructions</a>.</p>
+      <p class="note">The other plugins install the same way: <code>donor-data-privacy</code>, <code>donor-data-tools</code> and <code>prospect-research</code>. <a href="https://github.com/thomas-turner-cw/nonprofit-operations-analytics#install">Full install instructions</a>.</p>
     </div>
   </div>
 </section>
@@ -210,9 +221,9 @@
     <h2>Nonprofits share their skills</h2>
     <p>All nonprofits have the same aim: to make the world a better place. A method that helps one team can help many teams. Take what helps you. Change it. Then share what you learn.</p>
     <div class="actions">
-      <a class="btn primary" id="signup-band" href="https://github.com/thomas-turner-cw/nonprofit-operations">Open the repository</a>
-      <a class="btn ghost" href="https://github.com/thomas-turner-cw/nonprofit-operations/issues/new">Tell me what broke</a>
-      <a class="btn ghost" href="https://github.com/thomas-turner-cw/nonprofit-operations/blob/main/CONTRIBUTING.md">Share a skill</a>
+      <a class="btn primary" id="signup-band" href="https://github.com/thomas-turner-cw/nonprofit-operations-analytics">Open the repository</a>
+      <a class="btn ghost" href="https://github.com/thomas-turner-cw/nonprofit-operations-analytics/issues/new/choose">Tell me what broke</a>
+      <a class="btn ghost" href="https://github.com/thomas-turner-cw/nonprofit-operations-analytics/blob/main/CONTRIBUTING.md">Share a skill</a>
     </div>
   </div>
 </section>
@@ -220,7 +231,7 @@
 
 <footer>
   <p>Created by Thomas T. Turner II and charity: water. MIT licensed.</p>
-  <p><a href="https://github.com/thomas-turner-cw/nonprofit-operations">github.com/thomas-turner-cw/nonprofit-operations</a></p>
+  <p><a href="https://github.com/thomas-turner-cw/nonprofit-operations-analytics">github.com/thomas-turner-cw/nonprofit-operations-analytics</a></p>
 </footer>
 
 </div>

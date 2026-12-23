@@ -1,0 +1,63 @@
+name: A question about setup
+description: You are stuck installing a plugin, making the practice file, or running a skill for the first time.
+title: "[Setup] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Before you write anything: keep real data out
+
+        This page is public. Anyone on the internet can read it.
+
+        - **Never paste real donor data.** No names, emails, phone numbers, addresses, record ids, files or screenshots of real records.
+        - **Check error messages before you paste them.** An error can contain a file name, a folder name with your own name in it, or a row of data. Take those out.
+        - **Try setup with the practice file first.** It is invented data. Build it with `python3 scripts/make_synthetic_donors.py --out demo`. If setup works with the practice file, your install is fine.
+
+        No question is too basic. If one person is stuck, others are too, and your question helps us fix the instructions.
+  - type: checkboxes
+    id: no-real-data
+    attributes:
+      label: Data check
+      options:
+        - label: Nothing in this question is real donor data, and I removed personal details from any error message.
+          required: true
+  - type: dropdown
+    id: step
+    attributes:
+      label: Which step are you stuck on?
+      options:
+        - Adding the marketplace or installing a plugin in Claude Code
+        - Installing Python or another requirement
+        - Making the practice file
+        - Running a skill for the first time
+        - Getting a new version
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try?
+      description: The steps you followed, in order. Copy the commands you typed if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: saw
+    attributes:
+      label: What did you see?
+      description: The message on the screen, copied exactly, with personal details removed.
+    validations:
+      required: true
+  - type: input
+    id: computer
+    attributes:
+      label: Your computer
+      placeholder: "Example: Mac, Windows 11 or Linux"
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions, if you know them (optional)
+      description: In a terminal, `python3 --version` and `claude --version` show these.
