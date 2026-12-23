@@ -1,0 +1,62 @@
+name: A request or idea for a skill
+description: A task you wish a skill did, or a way to make a skill here better.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Before you write anything: keep real data out
+
+        This page is public. Anyone on the internet can read it.
+
+        - **Never paste real donor data.** No names, emails, phone numbers, addresses, record ids, files or screenshots of real records.
+        - **Need an example? Use invented data.** The practice file from `python3 scripts/make_synthetic_donors.py --out demo` is safe to quote. For anything you make up yourself, use addresses like `pat@example.org` and phone numbers like `555-0101`.
+        - **Leave out your organization's private details.** Describe the task in general terms so other nonprofits can see their own work in it.
+
+        You do not need to know how the skill would be built. Tell us about the work.
+  - type: checkboxes
+    id: no-real-data
+    attributes:
+      label: Data check
+      options:
+        - label: Nothing in this request is real donor data. Any example in it is invented.
+          required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of idea is it?
+      options:
+        - A new skill
+        - A change to a skill that is already here
+        - Clearer instructions or documentation
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: What is the task?
+      description: Describe the real work. Who does it, how often, and how is it done today?
+      placeholder: "Example: Each month our development operations person compares this month's recurring donors with last month's, by hand in a spreadsheet, to find who stopped giving. It takes half a day."
+    validations:
+      required: true
+  - type: textarea
+    id: good-result
+    attributes:
+      label: What would a good result look like?
+      description: The table, the number or the file you want at the end.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: Where could it go wrong?
+      description: Hard cases you already know about. For example, duplicate records, refunds, or a fiscal year that does not start in January. This helps us test the skill honestly.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Could you help?
+      options:
+        - I can try it and tell you if the result is right
+        - I can help write or test it
+        - I can only describe the need

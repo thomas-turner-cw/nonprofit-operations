@@ -1,0 +1,95 @@
+name: A skill gave a wrong result or broke
+description: A number looks wrong, a skill stopped with an error, or it did something you did not expect.
+title: "[Problem] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Before you write anything: keep real data out
+
+        This page is public. Anyone on the internet can read it, and it cannot be fully erased.
+
+        - **Never paste real donor data.** No names, emails, phone numbers, addresses, gift amounts tied to a person, or record ids.
+        - **Never attach a real file or a screenshot of one.** Not even a few rows.
+        - **Show the problem with the practice file instead.** It is invented data, so it is safe to share. Build it with:
+
+          ```
+          python3 scripts/make_synthetic_donors.py --out demo
+          ```
+
+          Then run the skill on the files in the `demo` folder and tell us what happened.
+
+        If the problem only appears with your own data, describe the data in words. For example: "about 40,000 gifts, fiscal year starts in July, some donors have two records". Do not show the rows.
+
+        You do not need to be a developer to fill this in. Answer what you can.
+  - type: checkboxes
+    id: no-real-data
+    attributes:
+      label: Data check
+      options:
+        - label: Nothing in this report is real donor data. There are no real names, emails, phone numbers, addresses, record ids, files or screenshots of real records.
+          required: true
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Which skill or command?
+      options:
+        - donor-file-health
+        - local-scrub
+        - contact-matcher
+        - csv-redactor
+        - csv-diff
+        - utm-qr-builder
+        - prospect-research
+        - /recording-on, /recording-off or /recording-status
+        - starter (the template for a new plugin)
+        - I am not sure
+    validations:
+      required: true
+  - type: textarea
+    id: asked
+    attributes:
+      label: What did you ask for?
+      description: The words you typed to Claude, or the command you ran. Take out any real names first.
+      placeholder: 'Example: "How healthy is the donor file in demo/gifts.csv? Our fiscal year starts in July."'
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: The wrong number, the error message, or what the skill did. Copy an error message exactly if you can. Check that it holds no real names or file contents.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: If a number is wrong, tell us the number you expected and how you worked it out.
+    validations:
+      required: true
+  - type: dropdown
+    id: practice-file
+    attributes:
+      label: Does the problem also happen with the practice file?
+      description: The practice file is the one made by scripts/make_synthetic_donors.py.
+      options:
+        - "Yes, it happens with the practice file"
+        - "No, only with my own data"
+        - "I have not tried the practice file"
+        - "I could not make the practice file"
+    validations:
+      required: true
+  - type: textarea
+    id: data-shape
+    attributes:
+      label: If it only happens with your own data, describe the data in words
+      description: Rough size, column names, when your fiscal year starts, anything unusual. Words only. No rows, no real values.
+      placeholder: "Example: 12,000 contacts and 85,000 gifts. Columns are donor_id, gift_date and amount. Some gifts are refunds with negative amounts."
+  - type: input
+    id: setup
+    attributes:
+      label: Your setup (optional)
+      description: Your computer type and, if you know them, your Python and Claude Code versions.
+      placeholder: "Example: Windows 11, Python 3.12"
