@@ -91,6 +91,9 @@ The numbers, how they were produced and why to read them with care are in
 
 ## Install
 
+New to Claude Code, or not a developer? Follow the
+[getting-started guide](docs/getting-started.md). It needs no code and no terminal.
+
 In a Claude Code session:
 
 ```
