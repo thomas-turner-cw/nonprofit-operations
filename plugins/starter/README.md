@@ -1,6 +1,6 @@
 # starter
 
-A **template plugin** for the `nonprofit-operations` marketplace. It does nothing useful on
+A **template plugin** for the `nonprofit-operations-analytics` marketplace. It does nothing useful on
 its own — it exists to be copied.
 
 It ships two things so you can see both component types wired up correctly:
@@ -35,6 +35,6 @@ Skills, commands, agents, and hooks live at the **plugin root** — never inside
 3. Replace the example skill and command with real ones.
 4. Register it in the marketplace catalog: add an entry to
    `../../.claude-plugin/marketplace.json`.
-5. Commit, push, and tell users to run `/plugin marketplace update nonprofit-operations`.
+5. Commit, push, and tell users to run `/plugin marketplace update nonprofit-operations-analytics`.
 
 See the top-level [README](../../README.md) for the full contributor guide.

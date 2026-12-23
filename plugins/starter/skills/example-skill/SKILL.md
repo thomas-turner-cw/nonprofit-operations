@@ -29,7 +29,7 @@ once the skill is invoked. Be concrete and procedural.
 3. Replace this body with your actual procedure.
 4. Add any supporting files (scripts, templates, reference docs) alongside `SKILL.md`
    and reference them by relative path.
-5. Commit and push. Users run `/plugin marketplace update nonprofit-operations` to get it.
+5. Commit and push. Users run `/plugin marketplace update nonprofit-operations-analytics` to get it.
 
 ## Example body (delete this)
 

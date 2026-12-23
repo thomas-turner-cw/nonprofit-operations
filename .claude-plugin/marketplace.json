@@ -1,5 +1,5 @@
 {
-  "name": "nonprofit-operations",
+  "name": "nonprofit-operations-analytics",
   "description": "Claude Code plugins for nonprofit revenue operations and analytics teams: donor file health metrics, reversible donor data pseudonymization, contact matching and file utilities. Local-first, tested, and measured against synthetic data with known answers.",
   "owner": {
     "name": "Thomas T. Turner II and charity: water"
