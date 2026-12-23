@@ -91,8 +91,10 @@ The numbers, how they were produced and why to read them with care are in
 
 ## Install
 
-New to Claude Code, or not a developer? Follow the
-[getting-started guide](docs/getting-started.md). It needs no code and no terminal.
+Not a developer, or not a Claude Code user? Follow the
+[getting-started guide](docs/getting-started.md). It needs no code, and it works with
+other AI assistants that can read files and run programs. [AGENTS.md](AGENTS.md) tells
+an assistant where each skill is.
 
 In a Claude Code session:
 
@@ -143,10 +145,10 @@ invented.
 - Each skill's program runs on your computer. The program does not send your file to a
   service. `prospect-research` is the exception: it searches the web for public
   information about the person that you name.
-- Claude reads what a program prints, and each file that Claude opens. That text goes to
-  Anthropic's service, the same as a message that you type. A summary report has totals
+- Your AI assistant reads what a program prints, and each file that it opens. That text
+  goes to the company that provides the assistant, the same as a message that you type. A summary report has totals
   and percentages. A contact file has names. Scrub a file with `local-scrub` first, and
-  ask Claude to work on the scrubbed copy.
+  ask the assistant to work on the scrubbed copy.
 - Read your organization's policy on AI tools and donor data before you use real data.
   The [getting-started guide](docs/getting-started.md#before-you-use-real-donor-data)
   lists the steps.

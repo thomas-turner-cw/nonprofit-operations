@@ -1,85 +1,81 @@
 # Getting started: a guide for people who do not write code
 
-This guide takes you from nothing to your first result. You do not write code, and you do
-not open a terminal. You type plain sentences, and Claude does the work.
+This guide takes you from nothing to your first result. You do not write code. You type
+plain sentences, and your AI assistant does the work.
 
 Allow 30 to 45 minutes. You work with an invented donor file, so you cannot expose real
 donor data and you cannot break anything.
+
+## Which AI tools this works with
+
+The guide works with an AI assistant that can do two things on your computer: read the
+files in a folder, and run a program. Tools of this type include Claude Code, Cursor,
+Codex, Gemini CLI, GitHub Copilot and Windsurf. A chat window in a web browser cannot do
+this, because it cannot run a program on your computer.
+
+You do not need a special version of the library for your tool. A skill is a text file
+that gives the method, and a small program that does the calculation. Each assistant of
+this type can read the text file and run the program.
+
+The skills were built and tested with Claude Code. The steps below use plain sentences
+that other assistants understand, but they are not tested with each tool. If a step does
+not work with your tool, [tell us](#get-help-and-help-others). The sentence that worked
+for you helps the next person.
 
 ## What you need
 
 | You need | Notes |
 |---|---|
-| A Mac or Windows computer | You must be able to install an app on it. If your organization controls installs, ask your IT team first. |
-| The Claude desktop app | It is free to download. |
-| A paid Claude plan | Claude Code is part of the Pro, Max, Team and Enterprise plans. It is not part of the free plan. Check the [Claude pricing page](https://claude.com/pricing) for the current plans. |
-| Python 3.10 or later | The skills use it to do the calculations. You do not need to learn it. Step 4 tells you what to do if it is not on your computer. |
+| A Mac, Windows or Linux computer | You must be able to install an app on it. If your organization controls installs, ask your IT team first. |
+| An AI assistant that can read files and run programs | See the list above. Most need a paid plan. Use the tool that your organization has approved. |
+| Python 3.10 or later | The skills use it to do the calculations. You do not need to learn it. Step 3 tells you what to do if it is not on your computer. |
 
 Two words that this guide uses:
 
-- **Skill**: a written method that Claude follows for one task, together with a small
-  program that does the calculation. The skill is why two people who ask the same question
-  get the same answer.
-- **Plugin**: a package of related skills. You install a plugin once.
+- **Skill**: a written method that the assistant follows for one task, together with a
+  small program that does the calculation. The skill is why two people who ask the same
+  question get the same answer.
+- **Assistant**: your AI tool, whichever one you use.
 
-## Step 1. Install the Claude desktop app
+## Step 1. Open your assistant in a practice folder
 
-1. Download the app from [claude.com/download](https://claude.com/download) and install it.
-2. Open the app and sign in.
-3. Select the **Code** tab at the top of the sidebar. This is Claude Code. All the steps
-   that follow happen in this tab.
-
-## Step 2. Make a practice folder
-
-Claude Code works inside one folder at a time. It reads and writes files only where you
-let it. Give it an empty folder for practice.
+An assistant of this type works inside one folder at a time. Give it an empty folder for
+practice.
 
 1. Make a new folder on your computer. Name it `skills-practice`.
-2. In the Code tab, select the folder control next to the message box, then select
-   **Open folder**. Choose `skills-practice`.
+2. Open that folder in your assistant. The control is usually named **Open folder**.
 
 Do not choose your Documents folder or a shared drive. Keep the practice separate from
 your real files.
 
-## Step 3. Add the skills
+## Step 2. Get the library
 
-1. Select the **+** button next to the message box, then **Add plugins**.
-2. Add a marketplace. When the app asks for a repository, type:
+Type this sentence to your assistant:
 
-   ```
-   thomas-turner-cw/nonprofit-operations-analytics
-   ```
+> Download the GitHub repository thomas-turner-cw/nonprofit-operations-analytics into
+> this folder. Then read the file AGENTS.md in it and tell me which skills it has.
 
-3. Install the plugin named `donor-analytics`. Install `donor-data-privacy` also. You use
-   both plugins in this guide.
+The assistant asks for your permission before it runs a command. This is normal, and it
+is a safety feature. Read what the assistant wants to do, then allow it.
 
-The names of buttons in the app can change. If you cannot find these buttons, type these
-lines in the message box, one line at a time, and press Enter after each line:
+When it finishes, your practice folder has a folder named
+`nonprofit-operations-analytics`. This is the library. The file `AGENTS.md` in it tells
+an assistant where each skill is and how to use it.
 
-```
-/plugin marketplace add thomas-turner-cw/nonprofit-operations-analytics
-```
+**If you use Claude Code**, you can install the skills as plugins instead. Then Claude
+finds the correct skill without help, in each folder that you work in. See
+[Claude Code: install the skills as plugins](#claude-code-install-the-skills-as-plugins).
+You still need the library folder for step 3.
 
-```
-/plugin install donor-analytics@nonprofit-operations-analytics
-```
+## Step 3. Build the practice file
 
-```
-/plugin install donor-data-privacy@nonprofit-operations-analytics
-```
+Type:
 
-## Step 4. Build the practice file
+> Run scripts/make_synthetic_donors.py from the library with `--out demo`, so that the
+> demo folder is in my practice folder. Then tell me which files it made.
 
-Type this sentence in the message box:
-
-> Download scripts/make_synthetic_donors.py from the GitHub repository
-> thomas-turner-cw/nonprofit-operations-analytics and run it with `--out demo`. Then tell
-> me which files it made.
-
-Claude asks for your permission before it runs a command. This is normal, and it is a
-safety feature. Read what Claude wants to do, then allow it.
-
-When Claude finishes, your practice folder has a new folder named `demo`. It contains:
+When the assistant finishes, your practice folder has a new folder named `demo`. It
+contains:
 
 | File | Contents |
 |---|---|
@@ -90,18 +86,19 @@ When Claude finishes, your practice folder has a new folder named `demo`. It con
 
 Every person in these files is invented.
 
-**If Claude tells you that Python is not installed:** ask "Help me install Python on this
-computer." Claude gives you the steps for your computer. If your organization controls
-installs, send your IT team this sentence: "I need Python 3.10 or later from python.org
-installed on my computer."
+**If the assistant tells you that Python is not installed:** ask "Help me install Python
+on this computer." The assistant gives you the steps for your computer. If your
+organization controls installs, send your IT team this sentence: "I need Python 3.10 or
+later from python.org installed on my computer."
 
-## Step 5. Ask your first question
+## Step 4. Ask your first question
 
 Type:
 
-> How healthy is the donor file in demo/gifts.csv?
+> Use the donor-file-health skill from the library. How healthy is the donor file in
+> demo/gifts.csv?
 
-Claude uses the `donor-file-health` skill. You get a report with these parts:
+The assistant reads the skill, then runs its program. You get a report with these parts:
 
 - how many donors gave in each year, and how much
 - **donor retention**: of the donors who gave last year, the share who gave again this year
@@ -117,14 +114,14 @@ Now do three things. These three things are how you learn the skill, not only us
 3. **Check one result yourself.** Open `demo/gifts.csv` in your spreadsheet program.
    Count the donors who gave in one year. Compare your count with the report.
 
-## Step 6. Protect a file before you share it
+## Step 5. Protect a file before you share it
 
 Type:
 
-> I want to share demo/contacts.csv with a vendor. Show me the plan to scrub it. Do not
-> change anything yet.
+> Use the local-scrub skill from the library. I want to share demo/contacts.csv with a
+> vendor. Show me the plan to scrub it. Do not change anything yet.
 
-Claude uses the `local-scrub` skill. It shows you which columns it found, and what it will
+The assistant shows you which columns it found, and what it will
 do with each column: names, emails, phone numbers, addresses and ids. Nothing changes
 until you agree.
 
@@ -143,12 +140,13 @@ The practice file has no risk. Real donor data has risk. Do these things first.
 1. **Read your organization's policy on AI tools and donor data.** If there is no policy,
    ask the person who is responsible for data protection. Do not decide alone.
 2. **Know what stays on your computer and what does not.** Each skill's program runs on
-   your computer, and the program does not send your file anywhere. But Claude reads the
-   results that the program prints, and Claude reads each file that it opens. That text
-   goes to Anthropic's service, the same as a message that you type. A summary report has
+   your computer, and the program does not send your file anywhere. But the assistant
+   reads the results that the program prints, and it reads each file that it opens. That
+   text goes to the company that provides your assistant, the same as a message that you
+   type. A summary report has
    totals and percentages. A contact file has names.
 3. **Scrub first.** Use `local-scrub` to make a copy with invented names, and work on the
-   copy. Ask Claude to run the scrub and not to open the original file.
+   copy. Ask the assistant to run the scrub and not to open the original file.
 4. **Start with a small export.** Use one year of gifts before you use the full file.
 5. **Remember the limit.** A scrubbed file is pseudonymous, not anonymous. Gift dates and
    amounts can still identify a person. Read the limits in the
@@ -159,24 +157,53 @@ The practice file has no risk. Real donor data has risk. Do these things first.
 
 | You want to | Type something like |
 |---|---|
-| Find who on a list is already in your CRM | "Which people in demo/outreach.csv are already in demo/contacts.csv?" (install `donor-data-tools` first) |
-| Compare two exports of one report | "What changed between last week's export and this week's export?" |
+| Find who on a list is already in your CRM | "Use the contact-matcher skill. Which people in demo/outreach.csv are already in demo/contacts.csv?" |
+| Compare two exports of one report | "Use the csv-diff skill. What changed between last week's export and this week's export?" |
 | See retention for one group of donors | "Show me retention by the year of each donor's first gift." |
 | Understand a term | "Explain quick ratio. Use the numbers from this report." |
 
 The practice file has an answer key. After you match the outreach list, ask: "Compare your
 matches with demo/truth_outreach.csv. Which ones did you get wrong?"
 
+## Claude Code: install the skills as plugins
+
+This part is for Claude Code only. In the Claude desktop app, select the **Code** tab,
+open your practice folder, and then:
+
+1. Select the **+** button next to the message box, then **Add plugins**.
+2. Add a marketplace. When the app asks for a repository, type
+   `thomas-turner-cw/nonprofit-operations-analytics`.
+3. Install `donor-analytics` and `donor-data-privacy`. For the matching and comparison
+   skills, install `donor-data-tools` also.
+
+The names of buttons in the app can change. If you cannot find these buttons, type these
+lines in the message box, one line at a time, and press Enter after each line:
+
+```
+/plugin marketplace add thomas-turner-cw/nonprofit-operations-analytics
+```
+
+```
+/plugin install donor-analytics@nonprofit-operations-analytics
+```
+
+```
+/plugin install donor-data-privacy@nonprofit-operations-analytics
+```
+
+With the plugins installed, you do not need to name the skill or the library. "How
+healthy is the donor file in demo/gifts.csv?" is sufficient.
+
 ## If something goes wrong
 
 | What you see | What to do |
 |---|---|
-| There is no **Code** tab | Update the app. Check that your plan includes Claude Code. |
-| Claude does not use the skill, and writes its own analysis | Name the skill: "Use the donor-file-health skill on demo/gifts.csv." If Claude cannot find the skill, do step 3 again. |
-| "Python was not found" or a similar message | See the end of step 4. |
-| Claude cannot download the practice file generator | Your network can block GitHub. Ask your IT team, or try from a different network. |
-| The app asks for permission many times | This is normal at the start. Read each request. Allow the requests that agree with what you asked for. |
-| A number looks wrong | Ask Claude to show the calculation. If it is still wrong, tell us. See below. |
+| The assistant says that it cannot run programs or open folders | You are in a chat-only tool. Use a tool from the list at the top of this guide. |
+| The assistant does not use the skill, and writes its own analysis | Give it the path: "Read nonprofit-operations-analytics/plugins/donor-analytics/skills/donor-file-health/SKILL.md, then follow it on demo/gifts.csv." |
+| "Python was not found" or a similar message | See the end of step 3. |
+| The assistant cannot download the library | Your network can block GitHub. Ask your IT team, or try from a different network. |
+| The assistant asks for permission many times | This is normal at the start. Read each request. Allow the requests that agree with what you asked for. |
+| A number looks wrong | Ask the assistant to show the calculation. If it is still wrong, tell us. See below. |
 
 ## Get help, and help others
 
